@@ -1,24 +1,25 @@
-# Cloud-Native & Enterprise Backend Mastery: Docker, Kubernetes, Apache Kafka, CI/CD & Spring Boot
+# Cloud-Native, Backend & System Design Mastery: Docker, Kubernetes, Kafka, CI/CD, Spring Boot & System Design
 
 > **A Beginner-Friendly, Production-Grade Engineering Curriculum & Interview Preparation Guide**  
-> *Inspired by the teaching methodologies of TechWorld with Nana, ByteByteGo, Amigoscode, and industry distributed system architectures.*
+> *Inspired by TechWorld with Nana, ByteByteGo, Hello Interview, Jordan has no life, Gaurav Sen, Exponent (Aced), NeetCode, Designing Data-Intensive Applications, System Design Primer & Amigoscode.*
 
-Welcome to your comprehensive roadmap for mastering modern distributed systems, cloud-native infrastructure, DevOps engineering, and enterprise Java backend architectures. Whether you are completely new to containers and frameworks or preparing for senior-level engineering interviews, this curriculum bridges the gap between **intuitive conceptual understanding** and **hardcore production mechanics**.
+Welcome to your comprehensive roadmap for mastering modern distributed systems, cloud-native infrastructure, DevOps engineering, enterprise Java backend architectures, and large-scale system design. Whether you are completely new to containers and architecture or preparing for senior/staff engineering interviews, this curriculum bridges the gap between **intuitive conceptual understanding** and **hardcore production mechanics**.
 
 ---
 
-## 🌱 Pedagogical Design: The Five Real-World Mental Models
+## 🌱 Pedagogical Design: The Six Real-World Mental Models
 
 To make these complex distributed technologies simple and intuitive, this curriculum uses real-world analogies:
 
 ```mermaid
 flowchart TD
-    subgraph Analogies["The 5 Mental Models (TechWorld with Nana & ByteByteGo Style)"]
+    subgraph Analogies["The 6 Mental Models"]
         D["🐳 1. Docker\n*The 1956 Shipping Container & Chef's Recipe*\nPackages your app + dependencies into a standard box that runs identically anywhere."]
         K["☸️ 2. Kubernetes\n*The Orchestra Conductor & Airport Terminal*\nCoordinates 1,000 musicians across servers, replacing dead ones and autoscaling."]
         KF["⚡ 3. Apache Kafka\n*The Bank Ledger & Central Nervous System*\nAn immutable, append-only commit log decoupling microservices asynchronously."]
         CI["🚀 4. CI/CD\n*The Automated Car Assembly Line*\nContinuous automated conveyor belt testing and shipping code safely with zero downtime."]
         SB["🍃 5. Spring & Spring Boot\n*The Master Chef, Smart Concierge & Pre-Configured Sports Car*\nEliminates boilerplate with IoC/DI, automated configuration, and production telemetry."]
+        SD["🏗️ 6. System Design\n*The Bakery Going Global*\nSpotting bottlenecks, picking the right trade-offs, and scaling reliably from 1 to 100M users."]
     end
 
     style Analogies fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
@@ -27,6 +28,7 @@ flowchart TD
     style KF fill:#fde047,stroke:#b45309,stroke-width:2px,color:#0f172a
     style CI fill:#c4b5fd,stroke:#6d28d9,stroke-width:2px,color:#0f172a
     style SB fill:#86efac,stroke:#15803d,stroke-width:2px,color:#0f172a
+    style SD fill:#93c5fd,stroke:#1d4ed8,stroke-width:2px,color:#0f172a
 ```
 
 ---
@@ -42,6 +44,7 @@ Why do companies adopt these technologies? Here is what engineering looks like *
 | **⚡ Kafka** | Synchronous REST spaghetti. If Payment or Email service is down, checkout crashes! | Asynchronous event bus. Order service completes in 3ms; services consume at their own pace. | Complete microservice decoupling; zero dropped transactions. |
 | **🚀 CI/CD** | "Deployment Friday Panic". Manual FTP uploads at midnight; 12-hour outages when things break. | Automated pipeline testing, security scanning (Trivy), and GitOps (ArgoCD) deployment. | Ship features 10x faster with automated 1-click rollbacks. |
 | **🍃 Spring Boot** | Hundreds of lines of XML boilerplate, manual dependency version hell, and external application servers. | Opinionated auto-configuration, embedded runtimes, type-safe properties, and production Actuator. | Instant developer velocity; production-grade microservices with built-in observability. |
+| **🏗️ System Design** | Single-server bottlenecks, ad-hoc guessing in interviews, silent outages under flash spikes. | Structured 45-min framework, proven scaling patterns, CAP/consensus/storage mastery & trade-off rigor. | Reliable systems at 100M+ scale and confident Senior/Staff interview execution. |
 
 ---
 
@@ -66,9 +69,9 @@ flowchart TD
     end
 
     subgraph Messaging_Fabric["3. Event-Driven Messaging (Apache Kafka)"]
-        SvcA -->|Publish Event: OrderPlaced (KafkaTemplate)| KafkaTopic["Kafka Cluster (KRaft Quorum)\nTopic: orders.v1\n(Partitioned & Replicated)"]
-        KafkaTopic -->|Consume Events (@KafkaListener)| SvcB["Payment Service Pods"]
-        KafkaTopic -->|Consume Events (@KafkaListener)| SvcC["Notification Service Pods"]
+        SvcA -->|"Publish Event: OrderPlaced - KafkaTemplate"| KafkaTopic["Kafka Cluster (KRaft Quorum)\nTopic: orders.v1\n(Partitioned & Replicated)"]
+        KafkaTopic -->|"Consume Events - @KafkaListener"| SvcB["Payment Service Pods"]
+        KafkaTopic -->|"Consume Events - @KafkaListener"| SvcC["Notification Service Pods"]
     end
 
     subgraph Storage_Observability["4. State & Observability"]
@@ -103,7 +106,7 @@ flowchart TD
 
 ## 📂 Repository Structure & Study Clusters
 
-The curriculum is divided into six dedicated clusters. Each cluster contains beginner intuitions, deep internals, interview question banks, cheat sheets, and hands-on exercises:
+The curriculum is divided into seven dedicated clusters. Each cluster contains beginner intuitions, deep internals, interview question banks, cheat sheets, and hands-on exercises:
 
 | Cluster | Topic | Beginner Intuition & Analogy | Deep Dive Focus | Hands-On & Interview Output |
 | :--- | :--- | :--- | :--- | :--- |
@@ -112,20 +115,23 @@ The curriculum is divided into six dedicated clusters. Each cluster contains beg
 | **[`03-Apache-Kafka`](./03-Apache-Kafka/)** | Distributed Streaming | The Sacred Bank Ledger, Pizza Slices, Postal Mail | Zero-Copy `sendfile()`, Partitions, ISR, KRaft, Idempotent Producer, Rebalance | [Cheat Sheet](./03-Apache-Kafka/06-Hands-On-Labs-and-Cheat-Sheet.md) & [Interview Bank](./03-Apache-Kafka/05-Interview-Questions-and-Failure-Scenarios.md) |
 | **[`04-CICD-Pipelines`](./04-CICD-Pipelines/)** | Continuous Delivery | Automated Car Factory, Bakery, Airport TSA Scanner | GitOps (ArgoCD), GitHub Actions DAGs, Shift-Left Security (Trivy), Blue-Green/Canary | [Pipeline Templates](./04-CICD-Pipelines/06-Hands-On-Pipeline-Templates.md) & [Interview Bank](./04-CICD-Pipelines/05-Interview-Questions-and-Troubleshooting.md) |
 | **[`05-Spring-and-Spring-Boot`](./05-Spring-and-Spring-Boot/)** | Enterprise Backend | Master Chef, Concierge Desk & Sports Car | IoC/DI, Bean Lifecycle, Auto-Config, JPA N+1, Security 6, Observability, Testcontainers | [Cheat Sheet](./05-Spring-and-Spring-Boot/10-Hands-On-Labs-and-Cheat-Sheet.md) & [Interview Bank](./05-Spring-and-Spring-Boot/09-Interview-Questions-Production-Scenarios-and-Troubleshooting.md) |
-| **[`06-Hands-On-Capstone-Project`](./06-Hands-On-Capstone-Project/)** | End-to-End System | Amazon "Buy Now" Checkout & Notification | Complete runnable microservice application tying all 5 pillars together | [Full Capstone Project Guide & Runbook](./06-Hands-On-Capstone-Project/README.md) |
+| **[`06-System-Design`](./06-System-Design/)** | Architecture & Scale | The Bakery Going Global | Estimation, Networking, LSM/B-Tree, Sharding, CAP/Raft, Saga, Rate Limiting & 18 Case Studies | [Cheat Sheet & Resource Index](./06-System-Design/12-Staff-Level-Deep-Dives-Real-World-Architectures-and-Cheat-Sheet.md) & [Interview Framework](./06-System-Design/07-Interview-Framework-and-Core-Patterns.md) |
+| **[`07-Hands-On-Capstone-Project`](./07-Hands-On-Capstone-Project/)** | End-to-End System | Amazon "Buy Now" Checkout & Notification | Complete runnable microservice application tying all pillars together | [Full Capstone Project Guide & Runbook](./07-Hands-On-Capstone-Project/README.md) |
 
 ---
 
-## 🎯 Recommended 5-Week Study Schedule
+## 🎯 Recommended 7-Week Study Schedule
 
 ```mermaid
 timeline
-    title 5-Week Cloud-Native & Enterprise Backend Mastery Roadmap
+    title 7-Week Cloud-Native, Backend & System Design Mastery Roadmap
     Week 1 : Docker Fundamentals : Container Internals & Isolation : Multi-Stage Dockerfiles : Docker Compose Multi-Service
     Week 2 : Kubernetes Architecture : Pods, Deployments & Services : Ingress & Storage (PV/PVC) : Cluster Troubleshooting
     Week 3 : Kafka Core Internals : Producer & Consumer Semantics : KRaft & Rebalance Protocols : Spring Boot Integration
     Week 4 : CI/CD Automation : GitHub Actions Deep Dive : Security & Release Strategies : Automated Canary Deployments
-    Week 5 : Spring Boot Internals : Spring Data JPA & N+1 Fixes : Spring Security 6 & JWT : End-to-End Capstone Project
+    Week 5 : Spring Boot Internals : Spring Data JPA & N+1 Fixes : Spring Security 6 & JWT : Testing & Resilience
+    Week 6 : System Design Core : Estimation, Networking & DB Engines : Replication, Sharding & Caching : CAP, Consensus & Queues
+    Week 7 : System Design Mastery : 45-Min Delivery Framework : 18 Classic & Modern Case Studies : End-to-End Capstone Project
 ```
 
 ### Week 1: Docker (Containerization)
@@ -159,7 +165,23 @@ timeline
 - **Day 2**: [Spring MVC, REST APIs & RFC 7807](./05-Spring-and-Spring-Boot/03-Spring-MVC-REST-APIs-and-Exception-Handling.md) & [Spring Data JPA & N+1 Solutions](./05-Spring-and-Spring-Boot/04-Spring-Data-JPA-Hibernate-and-Transactions.md).
 - **Day 3**: [Spring Security 6 & Stateless JWT](./05-Spring-and-Spring-Boot/05-Spring-Security-6-and-OAuth2-JWT.md) & [AOP, Actuator & Observability](./05-Spring-and-Spring-Boot/06-Spring-AOP-Events-Actuator-and-Observability.md).
 - **Day 4**: [Testing with Testcontainers](./05-Spring-and-Spring-Boot/07-Testing-in-Spring-Boot-Unit-Slice-and-Integration.md) & [Microservices Resilience & Virtual Threads](./05-Spring-and-Spring-Boot/08-Microservices-Resilience-and-Performance-Tuning.md).
-- **Day 5-Weekend**: Launch and test the [Hands-On Capstone Project](./06-Hands-On-Capstone-Project/README.md) and drill the [Spring Senior Interview Questions](./05-Spring-and-Spring-Boot/09-Interview-Questions-Production-Scenarios-and-Troubleshooting.md)!
+- **Day 5-Weekend**: Drill the [Spring Senior Interview Questions](./05-Spring-and-Spring-Boot/09-Interview-Questions-Production-Scenarios-and-Troubleshooting.md) and review the [Cheat Sheet](./05-Spring-and-Spring-Boot/10-Hands-On-Labs-and-Cheat-Sheet.md).
+
+### Week 6: System Design Core Foundations (Beginner → Distributed Depth)
+- **Day 1**: [Foundations, Scaling & Back-of-the-Envelope Math](./06-System-Design/01-Foundations-Scaling-and-Back-of-the-Envelope.md) — 1 → 10M users, percentiles, availability nines, latency numbers, SLO/SLA.
+- **Day 2**: [Networking, Protocols, APIs & Edge](./06-System-Design/02-Networking-Protocols-APIs-and-Edge-Infrastructure.md) — DNS, CDN, L4/L7 LBs, REST/GraphQL/gRPC, pagination, idempotency, SSE vs. WebSockets.
+- **Day 3**: [Databases, Storage Engines & Data Modeling](./06-System-Design/03-Databases-Storage-Engines-and-Data-Modeling.md) — SQL vs. NoSQL, **LSM-Trees vs. B-Trees**, OLTP vs. OLAP, Protobuf/Avro, Geohash/H3.
+- **Day 4**: [Replication, Sharding, Consistent Hashing & Caching](./06-System-Design/04-Replication-Sharding-Consistent-Hashing-and-Caching.md) — Replication lag, $W+R>N$ quorums, vnodes, cache strategies & failure modes.
+- **Day 5**: [Distributed Systems, CAP, Consensus & Transactions](./06-System-Design/05-Distributed-Systems-CAP-Consensus-and-Transactions.md) — Isolation levels, fencing tokens, CAP/PACELC, Raft, 2PC vs. Saga vs. Outbox, probabilistic structures.
+- **Weekend**: [Async Messaging, Stream Processing & Resilience](./06-System-Design/06-Async-Messaging-Batch-Stream-and-Resilience.md) — Kafka vs. SQS, Flink/Kappa, Rate Limiting algorithms, circuit breakers, DR (RPO/RTO).
+
+### Week 7: System Design Interviews, Case Studies & Capstone
+- **Day 1**: [45-Min Delivery Framework & 8 Universal Patterns](./06-System-Design/07-Interview-Framework-and-Core-Patterns.md) — Hello Interview, Alex Xu & L4/L5/L6 grading rubrics.
+- **Day 2**: [Core Infrastructure Case Studies](./06-System-Design/08-Case-Studies-Core-Infrastructure.md) — URL Shortener, Rate Limiter, Snowflake ID, Dynamo KV Store, Distributed Cache, Notifications.
+- **Day 3**: [Social, Chat, Video & Collaboration](./06-System-Design/09-Case-Studies-Social-Chat-and-Media.md) — Twitter/Instagram Feed, WhatsApp/Discord Chat, YouTube/Netflix, Google Docs (OT/CRDT).
+- **Day 4**: [Search, Crawlers, Uber & Ticketmaster](./06-System-Design/10-Case-Studies-Search-Location-and-Commerce.md) — Autocomplete Trie, Web Crawler, Uber/Lyft H3 & dispatch, Ticketmaster contention.
+- **Day 5**: [Storage, Payments, Metrics & Schedulers](./06-System-Design/11-Case-Studies-Storage-Payments-and-Observability.md) — Google Drive/Dropbox, Stripe Double-Entry Ledger, Ad Clicks/Top-K, Job Scheduler.
+- **Weekend**: Study [Real-World Architectures & Master Cheat Sheet](./06-System-Design/12-Staff-Level-Deep-Dives-Real-World-Architectures-and-Cheat-Sheet.md) and run the [Hands-On Capstone Project](./07-Hands-On-Capstone-Project/README.md)!
 
 ---
 
@@ -175,3 +197,7 @@ Before heading into cloud engineering, DevOps, or distributed backend system int
 - [ ] *What is the N+1 Query Problem in Hibernate, and what are the 4 ways to eliminate it?* $\to$ [Answer](./05-Spring-and-Spring-Boot/04-Spring-Data-JPA-Hibernate-and-Transactions.md#%EF%B8%8F-5-the-dreaded-n1-query-problem--4-concrete-solutions)
 - [ ] *How do Java 21 Virtual Threads prevent thread pool starvation without WebFlux complexity?* $\to$ [Answer](./05-Spring-and-Spring-Boot/08-Microservices-Resilience-and-Performance-Tuning.md#-5-performance-tuning-virtual-threads-vs-reactive-webflux)
 - [ ] *How do you isolate poison pill messages in Spring Boot Kafka without freezing partition consumption?* $\to$ [Answer](./03-Apache-Kafka/07-Spring-Boot-Kafka-Integration-and-Patterns.md#2-the-poison-pill-trap--errorhandlingdeserializer)
+- [ ] *Why do LSM-Trees crush B-Trees on write-heavy workloads, and what's the trade-off?* $\to$ [Answer](./06-System-Design/03-Databases-Storage-Engines-and-Data-Modeling.md#c-b-tree-vs-lsm-tree-head-to-head-trade-off-matrix)
+- [ ] *How do fencing tokens stop a GC-paused worker from corrupting distributed state?* $\to$ [Answer](./06-System-Design/05-Distributed-Systems-CAP-Consensus-and-Transactions.md#distributed-locks--fencing-tokens-critical-senior-topic)
+- [ ] *How do you prevent double-selling seats on Ticketmaster when 2M fans click at 10:00 AM?* $\to$ [Answer](./06-System-Design/10-Case-Studies-Search-Location-and-Commerce.md#14-design-ticketmaster--flash-sale-booking-system)
+- [ ] *How do you prevent double-charging in a payment system like Stripe?* $\to$ [Answer](./06-System-Design/11-Case-Studies-Storage-Payments-and-Observability.md#16-design-a-payment-system--digital-wallet-stripe--paypal)
